@@ -1,0 +1,19 @@
+{
+  "name": "bluloco-light-solarized",
+  "displayName": "Bluloco Light Solarized",
+  "description": "Bluloco Light con sfondi crema in stile Solarized",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "LGPL-3.0",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Bluloco Light Solarized",
+        "uiTheme": "vs",
+        "path": "./themes/bluloco-light-solarized-color-theme.json"
+      }
+    ]
+  }
+}

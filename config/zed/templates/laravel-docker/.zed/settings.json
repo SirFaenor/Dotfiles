@@ -1,0 +1,33 @@
+// Folder-specific settings
+//
+// For a full list of overridable settings, and general information on folder-specific settings,
+// see the documentation: https://zed.dev/docs/configuring-zed#settings-files
+{
+    "languages": {
+        "PHP": {
+            // phpactor si configura in .phpactor.json (PHPStan nel container via .zed/phpstan-docker.php)
+            "language_servers": ["intelephense", "phpactor", "laravel"],
+            "format_on_save": "on",
+            // php-cs-fixer nel container: Zed passa il buffer su stdin e si aspetta il codice
+            // formattato su stdout; php-cs-fixer non scrive su stdout il codice corretto,
+            // quindi si passa da un file temporaneo dentro il container
+            "formatter": {
+                "external": {
+                    "command": "docker",
+                    "arguments": [
+                        "compose", "exec", "-T", "web", "sh", "-c",
+                        "f=$(mktemp --suffix=.php) && trap \"rm -f $f\" EXIT && cat > \"$f\" && vendor/bin/php-cs-fixer fix --quiet --using-cache=no --config=.php-cs-fixer.dist.php \"$f\" >&2 && cat \"$f\""
+                    ]
+                }
+            }
+        }
+    },
+    "lsp": {
+        "laravel": {
+            // Laravel LSP: gli script che leggono rotte, view, config… girano con il php del container
+            "initialization_options": {
+                "phpCommand": ["docker", "compose", "exec", "-T", "web", "php"]
+            }
+        }
+    }
+}

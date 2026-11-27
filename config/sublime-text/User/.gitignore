@@ -1,0 +1,13 @@
+# file generati da Sublime e dai pacchetti
+*.hidden-color-scheme
+Terminus/
+GitSavvy/
+Claude Code IDE Sessions/
+Package Control.user-ca-bundle
+Package Control.cache/
+Package Control.last-run
+Package Control.ca-list
+Package Control.ca-bundle
+Package Control.system-ca-bundle
+*.sublime-package
+ProjectColor/

@@ -1,0 +1,318 @@
+{
+    // ogni progetto nella sua finestra (le finestre si organizzano con gli spazi di lavoro di GNOME):
+    // con "existing_window" i progetti si accumulano nella stessa finestra e la barra dei thread li mostra tutti
+    "context_servers": {
+        "laravel-boost": {
+            "enabled": true,
+            "remote": false,
+            "command": "docker",
+            "args": [
+                "compose",
+                "exec",
+                "-i",
+                "web",
+                "php",
+                "artisan",
+                "boost:mcp",
+            ],
+        },
+    },
+    "cli_default_open_behavior": "new_window",
+    "default_open_behavior": "new_window",
+    "agent_servers": {
+        "claude-acp": {
+            "default_config_options": {
+                "mode": "plan",
+                "model": "fable",
+            },
+            "type": "registry",
+        },
+    },
+    "git_panel": {
+        "group_by": "status",
+        "dock": "left",
+        "tree_view": true,
+    },
+    "buffer_line_height": "comfortable",
+    "ui_font_family": "Ubuntu Sans",
+    "proxy": "",
+    "base_keymap": "VSCode",
+    "multi_cursor_modifier": "cmd_or_ctrl",
+    "minimap": {
+        "show": "always",
+    },
+    "selection_highlight": false,
+    "current_line_highlight": "gutter",
+    "auto_indent_on_paste": false,
+    "show_edit_predictions": true,
+    "auto_install_extensions": {
+        "php": true,
+        "blade": true,
+        "env": true,
+        "vue": true,
+        "html": true,
+        "xml": true,
+        "alpinejs-snippets": true,
+        "dockerfile": true,
+        "docker-compose": true,
+        "material-icon-theme": true,
+    },
+    "theme": {
+        "mode": "system",
+        "light": "Bluloco Light",
+        "dark": "Bluloco Dark",
+    },
+    // file e cartelle ignorati da git (vendor, node_modules…) distinguibili ma leggibili nella sidebar
+    "theme_overrides": {
+        "Bluloco Light": {
+            "ignored": "#7a7c83", // voci ignorate
+            // "text": "#ff0000", // voce selezionata,
+            "text.muted": "#333333", // voci normali
+            // sfondi della variante "Bluloco Light Solarized" di VS Code (~/Dotfiles/config/vscode/bluloco-light-solarized)
+            "editor.background": "#fbf8ef",
+            "editor.gutter.background": "#fbf8ef",
+            "editor.active_line.background": "#f2ecdc",
+            "toolbar.background": "#fbf8ef", // breadcrumb sopra l'editor
+            "tab_bar.background": "#f3eee0",
+            "tab.inactive_background": "#f3eee0",
+            "tab.active_background": "#fbf8ef",
+            "panel.background": "#f8f8f8", // sidebar e pannelli
+            "status_bar.background": "#ece6d5",
+            "title_bar.background": "#ece6d5",
+            "title_bar.inactive_background": "#ece6d5", // opaca anche da inattiva (il tema originale la ha al 60%)
+            // PHP: i nomi con l'iniziale maiuscola (classi, anche negli "use") sono "constructor",
+            // che Bluloco colora come le parole chiave; in rosso come le classi in VS Code
+            "syntax": {
+                "constructor": { "color": "#d52753" },
+            },
+        },
+        "Bluloco Dark": {
+            "ignored": "#7a7c83",
+            // "text": "#1f2026",
+            "text.muted": "#dae0eb",
+            // come per Bluloco Light: classi PHP nel colore dei tipi invece che delle parole chiave
+            "syntax": {
+                "constructor": { "color": "#ff6480" },
+            },
+        },
+    },
+    "icon_theme": "Material Icon Theme",
+    "buffer_font_family": "Cascadia Code",
+    // niente legature (=> != === ecc. restano caratteri separati)
+    "buffer_font_features": { "calt": false, "liga": false },
+    "buffer_font_size": 22.5,
+    "ui_font_size": 23,
+    // pannello agent (anche agenti esterni via ACP, es. Claude): testo delle risposte e
+    // campo dei messaggi/blocchi di codice, che di default è a 12
+    "agent_ui_font_size": 23,
+    "agent_buffer_font_size": 20,
+    // messaggio di commit nel pannello git e nella finestra di commit (di default è a 12)
+    "git_commit_buffer_font_size": 20,
+    "tab_size": 4,
+    "hard_tabs": false,
+    "soft_wrap": "editor_width",
+    "show_whitespaces": "selection",
+    "remove_trailing_whitespace_on_save": true,
+    "ensure_final_newline_on_save": true,
+    "format_on_save": "on",
+    "formatter": "auto",
+    "languages": {
+        "PHP": {
+            "auto_indent_on_paste": false,
+            "show_edit_predictions": true,
+            "tab_size": 4,
+            "hard_tabs": false,
+            // formatter e language server PHP si configurano per progetto, in .zed/settings.json
+            // (spento di default: senza formatter di progetto userebbe quello di intelephense)
+            "format_on_save": "off",
+            "language_servers": ["intelephense", "..."],
+        },
+        "Blade": {
+            "auto_indent_on_paste": false,
+            "show_edit_predictions": true,
+            "tab_size": 4,
+            "hard_tabs": false,
+            "file_types": ["blade", "blade.php"],
+        },
+        "JavaScript": {
+            "auto_indent_on_paste": false,
+            "show_edit_predictions": true,
+            "tab_size": 4,
+            "format_on_save": "on",
+        },
+        "TypeScript": {
+            "auto_indent_on_paste": false,
+            "show_edit_predictions": true,
+            "tab_size": 4,
+            "format_on_save": "on",
+        },
+        "Vue": {
+            "auto_indent_on_paste": false,
+            "show_edit_predictions": true,
+            "tab_size": 4,
+            "format_on_save": "on",
+        },
+        "CSS": {
+            "auto_indent_on_paste": false,
+            "show_edit_predictions": true,
+            "tab_size": 4,
+            "format_on_save": "on",
+        },
+        "JSON": {
+            "auto_indent_on_paste": false,
+            "show_edit_predictions": true,
+            "tab_size": 4,
+            "format_on_save": "on",
+        },
+    },
+    "lsp": {
+        "intelephense": {
+            "settings": {
+                "intelephense.files.associations": ["*.php", "*.blade.php"],
+                "intelephense.environment.phpVersion": "8.2.0",
+                "intelephense.stubs": [
+                    "apache",
+                    "bcmath",
+                    "bz2",
+                    "calendar",
+                    "com_dotnet",
+                    "Core",
+                    "ctype",
+                    "curl",
+                    "date",
+                    "dba",
+                    "dom",
+                    "enchant",
+                    "exif",
+                    "FFI",
+                    "fileinfo",
+                    "filter",
+                    "fpm",
+                    "ftp",
+                    "gd",
+                    "gettext",
+                    "gmp",
+                    "hash",
+                    "iconv",
+                    "imap",
+                    "intl",
+                    "json",
+                    "ldap",
+                    "libxml",
+                    "mbstring",
+                    "meta",
+                    "mysqli",
+                    "oci8",
+                    "odbc",
+                    "openssl",
+                    "pcntl",
+                    "pcre",
+                    "PDO",
+                    "pdo_ibm",
+                    "pdo_mysql",
+                    "pdo_pgsql",
+                    "pdo_sqlite",
+                    "pgsql",
+                    "Phar",
+                    "posix",
+                    "pspell",
+                    "readline",
+                    "Reflection",
+                    "session",
+                    "shmop",
+                    "SimpleXML",
+                    "snmp",
+                    "soap",
+                    "sockets",
+                    "sodium",
+                    "SPL",
+                    "sqlite3",
+                    "standard",
+                    "superglobals",
+                    "sysvmsg",
+                    "sysvsem",
+                    "sysvshm",
+                    "tidy",
+                    "tokenizer",
+                    "xml",
+                    "xmlreader",
+                    "xmlrpc",
+                    "xmlwriter",
+                    "xsl",
+                    "Zend OPcache",
+                    "zip",
+                    "zlib",
+                ],
+            },
+        },
+    },
+    "file_types": {
+        "html": [".blade.php", ".tpl"],
+        "Blade": ["blade.php"],
+        "Dockerfile": ["Dockerfile", "Dockerfile.*"],
+    },
+    "git": {
+        "git_gutter": "tracked_files",
+        "inline_blame": {
+            "enabled": true,
+            "delay_ms": 600,
+        },
+    },
+    "terminal": {
+        "shell": {
+            "program": "/bin/zsh",
+        },
+        "font_family": "Cascadia Code",
+        "font_size": 21.0,
+        "font_weight": 400,
+        "font_features": { "calt": false, "liga": false },
+        "working_directory": "current_project_directory",
+    },
+    "project_panel": {
+        "git_status": true, // Con git_status attivo la sidebar colora anche i file modificati e nuovi con i colori del tema
+        "dock": "left",
+        "default_width": 476, // larghezza della sidebar in liking.it (nov 2026)
+    },
+    "outline_panel": {
+        "git_status": false,
+        "dock": "left",
+        "default_width": 240,
+    },
+    // barra dei thread degli agenti a destra, così resta aperta insieme alla sidebar dei file a sinistra
+    "agent": {
+        "dock": "right",
+        "threads_sidebar": {
+            "position": "right",
+        },
+    },
+    "collaboration_panel": {
+        "button": false,
+        "dock": "left",
+    },
+    "tabs": {
+        "close_position": "right",
+        "file_icons": true,
+        "git_status": false,
+    },
+    "scrollbar": {
+        "show": "always",
+        "git_diff": true,
+    },
+    "vertical_scroll_margin": 3,
+    "relative_line_numbers": "disabled",
+    "seed_search_query_from_cursor": "always",
+    "show_completions_on_input": true,
+    "show_completion_documentation": true,
+    "completion_documentation_secondary_query_debounce": 300,
+    "edit_predictions": {
+        "disabled_globs": [".env"],
+    },
+    "telemetry": {
+        "diagnostics": true,
+        "metrics": true,
+    },
+    "vim_mode": false,
+    "autosave": "on_focus_change",
+    "auto_update": true,
+    "hour_format": "hour24",
+}

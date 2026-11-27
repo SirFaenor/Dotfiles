@@ -1,0 +1,8 @@
+[Unit]
+Description=Backup dei file di configurazione dei progetti www
+
+[Service]
+Type=oneshot
+ExecStart=%h/Dotfiles/Scripts/backup-www-settings.sh
+Nice=10
+IOSchedulingClass=idle

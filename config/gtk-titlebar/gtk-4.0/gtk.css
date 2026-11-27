@@ -1,0 +1,32 @@
+/* Titlebar grafite (libadwaita / GTK4) */
+@define-color headerbar_bg_color #2b2b2b;
+@define-color headerbar_fg_color #ffffff;
+@define-color headerbar_backdrop_color #3d3d3d;
+@define-color headerbar_border_color #ffffff;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+
+headerbar:backdrop,
+.titlebar:backdrop {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* libadwaita: le top-bar delle toolbarview sono trasparenti di default */
+toolbarview > .top-bar {
+  background-color: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+}
+
+toolbarview > .top-bar:backdrop {
+  background-color: @headerbar_backdrop_color;
+}
+
+/* GTK4 senza libadwaita (es. decorazioni X11 di mutter) */
+headerbar.default-decoration {
+  background-color: #2b2b2b;
+  color: #ffffff;
+}
+
+headerbar.default-decoration:backdrop {
+  background-color: #3d3d3d;
+  color: rgba(255, 255, 255, 0.6);
+}

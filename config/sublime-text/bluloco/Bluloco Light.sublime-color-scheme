@@ -1,0 +1,321 @@
+{
+    "name": "Bluloco Light",
+    "author": "converted from VS Code theme",
+    "globals": {
+        "background": "#f9f9f9",
+        "foreground": "#383a42",
+        "caret": "#f31459",
+        "selection": "#d2ecff",
+        "line_highlight": "#f1f1f1",
+        "gutter_foreground": "#a0a1a7",
+        "gutter_foreground_highlight": "#f31459",
+        "guide": "#d5d7d8",
+        "active_guide": "#c2c4c7",
+        "invisibles": "#d5d7d8",
+        "find_highlight": "#99e5c2c5",
+        "brackets_foreground": "#7a82da",
+        "rulers": "#d5d7d8",
+        "misspelling": "#ff0000",
+        "line_diff_added": "#3cbc66",
+        "line_diff_modified": "#0099e1",
+        "line_diff_deleted": "#a05a48",
+        "brackets_options": "underline",
+        "selection_border_width": "0"
+    },
+    "rules": [
+        {
+            "name": "Text",
+            "scope": "comment.unused.elixir",
+            "foreground": "#383a42"
+        },
+        {
+            "name": "Modules",
+            "scope": "entity.name.namespace, entity.name.module, entity.name.type.module",
+            "foreground": "#ee5672"
+        },
+        {
+            "name": "Label",
+            "scope": "variable.other.label, entity.name.function.decorator",
+            "foreground": "#047485"
+        },
+        {
+            "name": "Comments",
+            "scope": "comment, punctuation.definition.comment, comment.block.documentation punctuation.definition, string.comment, comment.block.documentation, comment.block",
+            "foreground": "#a0a1a7"
+        },
+        {
+            "name": "Doc Comment Keywords",
+            "scope": "comment.block.documentation variable, keyword.other.documentation, storage.type.class.jsdoc, comment.block variable.parameter, keyword.other.phpdoc, comment.block.documentation entity.name.type, meta.other.type.phpdoc support class",
+            "foreground": "#727378"
+        },
+        {
+            "name": "Punctuation",
+            "scope": "punctuation, punctuation.comma, punctuation.semi, punctuation.definition.variable, punctuation.definition.parameters, punctuation.definition.array, punctuation.definition.function, punctuation.brace, punctuation.terminator.statement, punctuation.delimiter.object.comma, punctuation.definition.entity, punctuation.definition, punctuation.definition.string.begin.markdown, punctuation.definition.string.end.markdown, punctuation.separator.key-value, punctuation.separator.dictionary, punctuation.terminator, punctuation.delimiter.comma, punctuation.separator.comma, punctuation.accessor, punctuation.separator.array, punctuation.section, punctuation.section.property-list.begin.bracket.curly, punctuation.section.property-list.end.bracket.curly, punctuation.separator.statement, punctuation.separator.parameter, punctuation.section.array.elixir, punctuation.separator.object.elixir, punctuation.section.embedded.elixir, punctuation.section.function.elixir, punctuation.section.scope.elixir, punctuation.section.embedded, meta.brace.round, meta.brace.square, meta.brace.curly, constant.name.attribute.tag.pug, punctuation.section.embedded, punctuation.separator.method, punctuation.separator, punctuation.other.comma, punctuation.bracket, punctuation.brackets, keyword.control.ternary, string.interpolated.pug, support.function.interpolation.sass, punctuation.parenthesis.begin, punctuation.parenthesis.end, punctuation.operation.graphql, punctuation.colon.graphql, constant.character.format.placeholder.other.python, punctuation.description, punctuation",
+            "foreground": "#7a82da"
+        },
+        {
+            "name": "Delimiters",
+            "scope": "none",
+            "foreground": "#383a42"
+        },
+        {
+            "name": "Operators",
+            "scope": "keyword.operator",
+            "foreground": "#7a82da"
+        },
+        {
+            "name": "Keywords",
+            "scope": "keyword, keyword.operator.expression, keyword.operator.type.asserts, variable.language, keyword.other.special-method.elixir, meta.control.flow, meta.separator.grain",
+            "foreground": "#0098dd"
+        },
+        {
+            "name": "Variables",
+            "scope": "variable, source.elixir.embedded.source, string source.groovy, string meta.embedded.line.ruby",
+            "foreground": "#383a42"
+        },
+        {
+            "name": "Functions",
+            "scope": "entity.name.function, meta.require, support.function.any-method, meta.function-call, meta.method-call, variable.function",
+            "foreground": "#23974a"
+        },
+        {
+            "name": "Classes",
+            "scope": "storage.type.ocaml, support.type, support.class, entity.name.class, entity.name.type.class, meta.class.instance, meta.class.inheritance, entity.other.inherited-class, entity.name.type, variable.other.constant.elixir, storage.type.haskell, support.type.graphql, support.type.enum.graphql",
+            "foreground": "#d52753"
+        },
+        {
+            "name": "Methods",
+            "scope": "keyword.other.special-method",
+            "foreground": "#23974a"
+        },
+        {
+            "name": "Storage",
+            "scope": "storage, constant.language",
+            "foreground": "#0098dd"
+        },
+        {
+            "name": "Support",
+            "scope": "support.function",
+            "foreground": "#23974a"
+        },
+        {
+            "name": "Strings, Inherited Class",
+            "scope": "string, punctuation.definition.string, support.constant.property-value, string.quoted.double.shell, support.function.variable.quoted.single.elixir, storage.type.string",
+            "foreground": "#c5a332"
+        },
+        {
+            "name": "Integers",
+            "scope": "constant.numeric, variable.other.anonymous.elixir",
+            "foreground": "#ce33c0"
+        },
+        {
+            "name": "Floats",
+            "scope": "none",
+            "foreground": "#ce33c0"
+        },
+        {
+            "name": "Boolean",
+            "scope": "none",
+            "foreground": "#0098dd"
+        },
+        {
+            "name": "Constants",
+            "scope": "constant, variable.other.constant, constant.other.symbol, constant.language.symbol, support.constant, support.variable.magic.python, variable.other.enummember",
+            "foreground": "#823ff1"
+        },
+        {
+            "name": "Tags",
+            "scope": "entity.name.tag, punctuation.definition.tag",
+            "foreground": "#275fe4"
+        },
+        {
+            "name": "Attribute IDs",
+            "scope": "entity.other.attribute-name, string.unquoted.alias.graphql",
+            "foreground": "#df631c"
+        },
+        {
+            "name": "Selector",
+            "scope": "meta.selector",
+            "foreground": "#7a82da"
+        },
+        {
+            "name": "Values",
+            "scope": "none",
+            "foreground": "#ce33c0"
+        },
+        {
+            "name": "Headings",
+            "scope": "markup.heading, punctuation.definition.heading, entity.name.section, markup.heading.setext",
+            "foreground": "#c5a332"
+        },
+        {
+            "name": "Units",
+            "scope": "keyword.other.unit",
+            "foreground": "#c5a332"
+        },
+        {
+            "name": "Bold",
+            "scope": "markup.bold, punctuation.definition.bold",
+            "foreground": "#d52753",
+            "font_style": "bold"
+        },
+        {
+            "name": "Italic",
+            "scope": "markup.italic, punctuation.definition.italic",
+            "foreground": "#df631c",
+            "font_style": "italic"
+        },
+        {
+            "name": "Strikethrough",
+            "scope": "markup.strikethrough, punctuation.definition.strikethrough",
+            "foreground": "#a0a1a7"
+        },
+        {
+            "name": "Strikethrough Italic",
+            "scope": "markup.strikethrough markup.italic, markup.strikethrough markup.italic punctuation.definition.italic",
+            "foreground": "#a0a1a7",
+            "font_style": "italic"
+        },
+        {
+            "name": "Strikethrough Bold",
+            "scope": "markup.strikethrough markup.bold, markup.strikethrough markup.bold punctuation.definition.bold",
+            "foreground": "#a0a1a7",
+            "font_style": "bold"
+        },
+        {
+            "name": "Code",
+            "scope": "markup.raw.inline",
+            "foreground": "#c5a332"
+        },
+        {
+            "name": "Link Text",
+            "scope": "string.other.link",
+            "foreground": "#275fe4"
+        },
+        {
+            "name": "Link Url",
+            "scope": "meta.link",
+            "foreground": "#0098dd"
+        },
+        {
+            "name": "Lists",
+            "scope": "beginning.punctuation.definition.list",
+            "foreground": "#a05a48"
+        },
+        {
+            "name": "Quotes",
+            "scope": "markup.quote",
+            "foreground": "#823ff1"
+        },
+        {
+            "name": "Separator",
+            "scope": "meta.separator",
+            "foreground": "#383a42"
+        },
+        {
+            "name": "Inserted",
+            "scope": "markup.inserted",
+            "foreground": "#23974a"
+        },
+        {
+            "name": "Deleted",
+            "scope": "markup.deleted",
+            "foreground": "#d52753"
+        },
+        {
+            "name": "Changed",
+            "scope": "markup.changed",
+            "foreground": "#0098dd"
+        },
+        {
+            "name": "Regular Expressions",
+            "scope": "string.regexp",
+            "foreground": "#a05a48"
+        },
+        {
+            "name": "Escape Characters",
+            "scope": "constant.character.escape, constant.other.character-class",
+            "foreground": "#df631c"
+        },
+        {
+            "name": "Embedded",
+            "scope": "variable.interpolation",
+            "foreground": "#0098dd"
+        },
+        {
+            "name": "Illegal",
+            "scope": "invalid",
+            "foreground": "#ff0000"
+        },
+        {
+            "name": "New Operator",
+            "scope": "keyword.operator.new",
+            "foreground": "#0098dd"
+        },
+        {
+            "name": "Css ID",
+            "scope": "entity.other.attribute-name.id",
+            "foreground": "#d52753"
+        },
+        {
+            "name": "Function Parameters",
+            "scope": "meta.function-call.arguments",
+            "foreground": "#383a42"
+        },
+        {
+            "name": "Object Properties",
+            "scope": "meta.object-literal.key, meta.object.member, variable.other.property, variable.other.object.property, support.variable.property, variable.object.property, support.type.property-name, meta.property-name, entity.name.tag.yaml, constant.other.key, constant.other.object.key.js, string.unquoted.label.js, support.type.map.key, variable.graphql, entity.name.grain, entity.other.grain",
+            "foreground": "#a05a48"
+        },
+        {
+            "name": "Markup Code",
+            "scope": "markup.inline.raw, markup.fenced_code.block, markup.raw.block",
+            "foreground": "#a05a48"
+        },
+        {
+            "name": "Markup Link Image",
+            "scope": "markup.underline.link.image",
+            "foreground": "#23974a"
+        },
+        {
+            "name": "Variable Parameter",
+            "scope": "variable.parameter, parameter.variable.function.elixir, variable.other.block.ruby",
+            "foreground": "#40B8C5"
+        },
+        {
+            "name": "Type Primitive",
+            "scope": "support.type.primitive, support.type.builtin",
+            "foreground": "#0098dd"
+        },
+        {
+            "name": "BASH: Command Substitution",
+            "scope": "string.interpolated.dollar.shell",
+            "foreground": "#d52753"
+        },
+        {
+            "name": "BASH: Math Operation",
+            "scope": "string.other.math.shell",
+            "foreground": "#275fe4"
+        },
+        {
+            "name": "BASH: Substitution",
+            "scope": "punctuation.definition.string.begin.shell, punctuation.definition.string.end.shell",
+            "foreground": "#7a82da"
+        },
+        {
+            "name": "CSV Rainbow 4",
+            "scope": "comment.rainbow4",
+            "foreground": "#a05a48"
+        },
+        {
+            "name": "CSV Rainbow 9",
+            "scope": "markup.bold.rainbow9",
+            "foreground": "#823ff1"
+        },
+        {
+            "name": "CSV Rainbow 10",
+            "scope": "invalid.rainbow10",
+            "foreground": "#df631c"
+        }
+    ]
+}

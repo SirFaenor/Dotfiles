@@ -1,0 +1,10 @@
+{
+	// palette in Packages/Terminus/themes/manu.json (stessi colori di GNOME Terminal)
+	"theme": "manu",
+
+	// scorciatoie lasciate a Sublime anche dentro il terminale (non arrivano alla shell)
+	"preserve_keys": [
+		"ctrl+p",   // Goto Anything
+		"ctrl+e",   // apertura rapida file (stesso pannello, vedi keymap)
+	],
+}

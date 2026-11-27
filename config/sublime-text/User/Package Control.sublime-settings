@@ -1,0 +1,22 @@
+{
+	"installed_packages":
+	[
+		"A File Icon",
+		"Agila Theme",
+		"Claude Code IDE",
+		"ExtendedTabSwitcher",
+		"GitSavvy",
+		"Laravel Blade",
+		"LSP",
+		"LSP-intelephense",
+		"LSP-Laravel",
+		"Package Control",
+		"PHP Companion",
+		"SideBarEnhancements",
+		"Terminus",
+		"TermMate",
+	],
+	"in_process_packages":
+	[
+	],
+}

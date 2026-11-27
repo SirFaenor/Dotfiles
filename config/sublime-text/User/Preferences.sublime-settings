@@ -1,0 +1,26 @@
+{
+	"font_face": "Cascadia Code",
+	"font_size": 12.5,
+	"font_options": ["no_liga", "no_clig", "no_calt"],
+	// interlinea: pixel aggiunti sopra e sotto ogni riga
+	"line_padding_top": 2,
+	"line_padding_bottom": 2,
+	"ignored_packages":
+	[
+		"Vintage",
+	],
+	"index_files": true,
+	"highlight_line": true,
+
+	"theme": "auto",                                                                                                                   
+	"color_scheme": "auto",                                                                                                            
+	
+	"light_theme": "Default.sublime-theme",                                                                                            
+	"light_color_scheme": "Bluloco Light.sublime-color-scheme",                                                                             
+	
+	"dark_theme": "Default Dark.sublime-theme",                                                                                        
+	"dark_color_scheme": "Mariana.sublime-color-scheme",                                                                                
+	                                                                                                                                 
+	  
+	"file_icon_theme": "A File Icon.sublime-file-icons",
+}

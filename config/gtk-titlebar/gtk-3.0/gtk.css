@@ -1,0 +1,29 @@
+/* Titlebar grafite (GTK3 / Yaru) */
+headerbar,
+.titlebar:not(headerbar),
+headerbar.titlebar {
+  background-color: #2b2b2b;
+  background-image: none;
+  color: #ffffff;
+  border-color: #1f1f1f;
+  box-shadow: none;
+}
+
+headerbar:backdrop,
+.titlebar:not(headerbar):backdrop {
+  background-color: #3d3d3d;
+  background-image: none;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+headerbar .title,
+headerbar .subtitle,
+headerbar label,
+headerbar button,
+headerbar button image {
+  color: inherit;
+}
+
+headerbar button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}

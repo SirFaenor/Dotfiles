@@ -1,0 +1,14 @@
+{
+	// il pannello Recent Activity non si apre da solo all'avvio: altrimenti
+	// crea un layout a 2 colonne e sposta le tab. Si apre a mano dalla
+	// Command Palette: "Claude Code IDE: Recent Activity — Open Panel"
+	"activity_panel": {
+		"auto_open": false
+	},
+
+	// niente colori per sessione su tab ed editor (la colorazione delle tab
+	// inattive del pacchetto è annullata anche in Default.sublime-theme)
+	"session_tabs": {
+		"colors": false
+	}
+}

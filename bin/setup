@@ -1,0 +1,187 @@
+#!/bin/bash
+#
+# Install dotfiles
+# partial credits: https://github.com/freekmurze/dotfiles/blob/main/bin/install
+
+set -e  # Exit on error (but we use || true for optional steps)
+
+# Colors
+BLUE='\033[0;34m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m'
+
+DOTFILES_DIR="$HOME/Dotfiles"
+# dotfiles privati (alias dei clienti, CLAUDE.md, memorie): repo separato, non pubblico
+CUSTOM_DIR="$HOME/Dotfiles-private"
+
+step() { echo ""; echo -e "${BLUE}➜${NC} $1 ..."; }
+success() { echo -e "${GREEN}✓${NC} ... $1"; }
+warn() { echo -e "${YELLOW}⚠${NC} $1"; }
+error() { echo -e "${RED}✗${NC} $1"; exit 1; }
+echo ""
+step "Install Dotfiles"
+echo ""
+warn "This will install/update your terminal setup"
+echo ""
+read -p "Continue? (y/n) " -n 1 -r
+echo ""
+
+if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+    echo ""
+    step "Cancelled"
+    echo ""
+    exit 0
+fi
+
+# install oh my zsh
+step "Installing Oh My Zsh"
+if [ ! -d ~/.oh-my-zsh ]; then
+    rm -rf ~/.oh-my-zsh
+    curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh | sh -s -- --unattended || warn "Oh My Zsh installation failed"
+fi
+success "Oh My Zsh installed"
+
+# make Zsh default
+step "Setting Zsh as default shell"
+chsh -s $(which zsh)
+success ok
+
+# Symlinks
+step "Creating symlinks"
+
+rm -f ~/.zshrc ~/.bashrc ~/.bash_aliases
+ln -sf ~/Dotfiles/home/.zshrc ~/.zshrc
+ln -sf ~/Dotfiles/home/.bashrc ~/.bashrc
+ln -sf ~/Dotfiles/home/.bashrc ~/.bash_aliases
+ln -sf ~/Dotfiles/home/.bashrc ~/.bash_aliases
+
+# lyrics-now: testi del brano in riproduzione (MPRIS)
+mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/icons/hicolor/scalable/apps
+ln -sf ~/Dotfiles/home/.local/bin/lyrics-now ~/.local/bin/lyrics-now
+ln -sf ~/Dotfiles/home/.local/bin/lyrics-now-window ~/.local/bin/lyrics-now-window
+ln -sf ~/Dotfiles/home/.local/share/applications/it.atrio.LyricsNow.desktop ~/.local/share/applications/it.atrio.LyricsNow.desktop
+rm -f ~/.local/share/applications/lyrics-now.desktop  # vecchio nome del launcher
+ln -sf ~/Dotfiles/home/.local/share/icons/hicolor/scalable/apps/lyrics-now.svg ~/.local/share/icons/hicolor/scalable/apps/lyrics-now.svg
+# profilo gnome-terminal "Testi" (trasparente) usato da it.atrio.LyricsNow.desktop
+LYRICS_PROFILE=88859262-7e59-487d-be35-5c9bfc53dc27
+dconf load "/org/gnome/terminal/legacy/profiles:/:$LYRICS_PROFILE/" < "$DOTFILES_DIR/config/lyrics-now/gnome-terminal-profile.dconf"
+PROFILES=$(dconf read /org/gnome/terminal/legacy/profiles:/list)
+[ -z "$PROFILES" ] && PROFILES="['b1dcc9dd-5262-4d8d-a863-c897e6d979b9']"  # profilo predefinito implicito
+if [[ $PROFILES != *$LYRICS_PROFILE* ]]; then
+    dconf write /org/gnome/terminal/legacy/profiles:/list "${PROFILES%]}, '$LYRICS_PROFILE']"
+fi
+
+# md-to-pdf: conversione Markdown -> PDF (richiede python3-markdown e Chrome/Chromium)
+ln -sf ~/Dotfiles/Scripts/tools/md-to-pdf.sh ~/.local/bin/md-to-pdf
+
+# nextcloud-replica: replica del Nextcloud su "Storage 6" al collegamento del disco
+# (richiede rclone e il remote "nextcloud" creato con `rclone config`)
+mkdir -p ~/.config/systemd/user
+ln -sf ~/Dotfiles/home/.local/bin/nextcloud-replica ~/.local/bin/nextcloud-replica
+ln -sf ~/Dotfiles/home/.config/systemd/user/nextcloud-replica.service ~/.config/systemd/user/nextcloud-replica.service
+systemctl --user daemon-reload
+systemctl --user enable nextcloud-replica.service || warn "nextcloud-replica.service non abilitato"
+
+# backup-www-settings: backup giornaliero (17:30) dei file di configurazione dei progetti www
+ln -sf ~/Dotfiles/home/.config/systemd/user/backup-www-settings.service ~/.config/systemd/user/backup-www-settings.service
+ln -sf ~/Dotfiles/home/.config/systemd/user/backup-www-settings.timer ~/.config/systemd/user/backup-www-settings.timer
+systemctl --user daemon-reload
+systemctl --user enable --now backup-www-settings.timer || warn "backup-www-settings.timer non abilitato"
+
+# scorciatoie da tastiera GNOME
+dconf load /org/gnome/settings-daemon/plugins/media-keys/ < "$DOTFILES_DIR/config/gnome-shortcuts/media-keys.dconf"
+dconf load /org/gnome/mutter/keybindings/ < "$DOTFILES_DIR/config/gnome-shortcuts/mutter.dconf"
+dconf load /org/gnome/desktop/wm/keybindings/ < "$DOTFILES_DIR/config/gnome-shortcuts/wm.dconf"
+dconf load /desktop/ibus/panel/emoji/ < "$DOTFILES_DIR/config/gnome-shortcuts/ibus-emoji.dconf"
+
+# Emote (snap): selettore emoji su Super+., deve restare attivo in background
+mkdir -p ~/.config/autostart
+ln -sf ~/Dotfiles/home/.config/autostart/emote.desktop ~/.config/autostart/emote.desktop
+snap list emote >/dev/null 2>&1 || warn "Emote non installato: sudo snap install emote"
+
+# VS Code: tema "Bluloco Light Solarized" come estensione locale
+mkdir -p ~/.vscode/extensions
+rm -rf ~/.vscode/extensions/local.bluloco-light-solarized-1.0.0
+ln -sf ~/Dotfiles/config/vscode/bluloco-light-solarized ~/.vscode/extensions/local.bluloco-light-solarized-1.0.0
+
+# Sublime Text: cartella User (impostazioni, keymap, plugin, color scheme) e temi di Terminus
+mkdir -p ~/.config/sublime-text/Packages/Terminus
+rm -rf ~/.config/sublime-text/Packages/User ~/.config/sublime-text/Packages/Terminus/themes
+ln -sf "$DOTFILES_DIR/config/sublime-text/User" ~/.config/sublime-text/Packages/User
+ln -sf "$DOTFILES_DIR/config/sublime-text/terminus-themes" ~/.config/sublime-text/Packages/Terminus/themes
+# color scheme Bluloco Light (pacchetto locale, finché non viene pubblicato)
+rm -rf ~/.config/sublime-text/Packages/Bluloco
+ln -sf "$DOTFILES_DIR/config/sublime-text/bluloco" ~/.config/sublime-text/Packages/Bluloco
+
+# Zed: cartella di configurazione (settings, keymap, tasks, snippet)
+rm -rf ~/.config/zed
+ln -sf "$DOTFILES_DIR/config/zed" ~/.config/zed
+
+# Firefox: sidebar fissata aperta sulle finestre larghe (autoconfig, richiede sudo)
+if [ -d /usr/lib/firefox ]; then
+    sudo mkdir -p /usr/lib/firefox/defaults/pref
+    sudo ln -sf "$DOTFILES_DIR/config/firefox-sidebar-wide/autoconfig.js" /usr/lib/firefox/defaults/pref/autoconfig.js
+    sudo ln -sf "$DOTFILES_DIR/config/firefox-sidebar-wide/mozilla.cfg" /usr/lib/firefox/mozilla.cfg
+else
+    warn "Firefox non trovato in /usr/lib/firefox: sidebar-wide non installato"
+fi
+
+# Firefox: userChrome.css nel profilo predefinito (richiede
+# toolkit.legacyUserProfileCustomizations.stylesheets = true in about:config)
+FF_PROFILE=$(sed -n 's/^Default=//p' ~/.mozilla/firefox/installs.ini 2>/dev/null | head -1)
+if [ -n "$FF_PROFILE" ] && [ -d ~/.mozilla/firefox/"$FF_PROFILE" ]; then
+    mkdir -p ~/.mozilla/firefox/"$FF_PROFILE"/chrome
+    ln -sf "$DOTFILES_DIR/config/firefox-userchrome/userChrome.css" ~/.mozilla/firefox/"$FF_PROFILE"/chrome/userChrome.css
+else
+    warn "Profilo Firefox predefinito non trovato: userChrome.css non collegato"
+fi
+
+success "ok"
+
+
+# Claude configuration
+if [ -d "$DOTFILES_DIR/config/claude" ]; then
+    step "Setting up Claude Code configuration"
+    mkdir -p ~/.claude
+
+    # Symlink configuration files
+    # ln -sf "$DOTFILES_DIR/config/claude/laravel-php-guidelines.md" ~/.claude/laravel-php-guidelines.md
+    ln -sf "$DOTFILES_DIR/config/claude/settings.json" ~/.claude/settings.json
+    ln -sf "$DOTFILES_DIR/config/claude/statusline.sh" ~/.claude/statusline.sh
+
+    # Symlink entire skills directory
+    rm -rf ~/.claude/skills
+    ln -sf "$DOTFILES_DIR/config/claude/skills" ~/.claude/skills
+
+    # Symlink entire agents directory
+    rm -rf ~/.claude/agents
+    ln -sf "$DOTFILES_DIR/config/claude/agents" ~/.claude/agents
+
+    # CLAUDE.md globale e memorie: privati, in ~/Dotfiles-private/claude (fuori dal repo)
+    if [ -d "$CUSTOM_DIR/claude" ]; then
+        ln -sf "$CUSTOM_DIR/claude/CLAUDE.md" ~/.claude/CLAUDE.md
+        rm -rf ~/.claude/memory
+        ln -sf "$CUSTOM_DIR/claude/memory" ~/.claude/memory
+    else
+        warn "$CUSTOM_DIR/claude non trovato: CLAUDE.md e memorie non collegati"
+    fi
+
+    success "Claude Code configured"
+else
+    warn "Dotfiles directory not found, skipping configuration"
+    echo "  To set up configuration later, clone dotfiles to ~/Dotfiles"
+fi
+
+# ln -sf ~/.dotfiles/home/.vimrc ~/.vimrc
+# ln -sf ~/.dotfiles/home/.vim ~/.vim
+# ln -sf ~/.dotfiles/macos/.mackup.cfg ~/.mackup.cfg
+# mkdir -p ~/bin
+# ln -sf ~/.dotfiles/bin/php-format ~/bin/php-format
+# mkdir -p ~/.config/zed
+# ln -sf ~/.dotfiles/config/zed/settings.json ~/.config/zed/settings.json
+# ln -sf ~/.dotfiles/config/zed/keymap.json ~/.config/zed/keymap.json
+# mkdir -p ~/.config/ghostty
+# ln -sf ~/.dotfiles/config/ghostty/config ~/.config/ghostty/config
+# success "Symlinks created"

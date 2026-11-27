@@ -1,0 +1,15 @@
+[Unit]
+Description=Replica Nextcloud su Storage 6
+# Parte quando il disco viene montato (udisks) e si ferma se viene smontato
+Requisite=media-sirfaenor-Storage\x206.mount
+After=media-sirfaenor-Storage\x206.mount
+BindsTo=media-sirfaenor-Storage\x206.mount
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/nextcloud-replica
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=media-sirfaenor-Storage\x206.mount

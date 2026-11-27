@@ -1,0 +1,86 @@
+// Override del tema: font e dimensione del carattere nella sidebar
+{
+	"rules":
+	[
+		{
+			// spaziatura delle righe della sidebar: [sinistra, sopra, destra, sotto]
+			// (default [16, 3, 4, 3])
+			"class": "sidebar_tree",
+			"row_padding": [16, 6, 4, 6]
+		},
+		{
+			"class": "sidebar_label",
+			"font.face": "Ubuntu Sans",
+			"font.size": 16.5
+		},
+		{
+			"class": "sidebar_heading",
+			"font.face": "Ubuntu Sans",
+			"font.size": 13
+		},
+		{
+			// altezza della barra delle tab (default 32)
+			"class": "tabset_control",
+			"settings": {"file_tab_style": ["", "rounded"]},
+			"tab_height": 38
+		},
+		{
+			// padding delle tab: [sinistra, sopra, destra, sotto]
+			// (default [16, 5, 11, 4])
+			"class": "tab_control",
+			"settings": {"file_tab_style": ["", "rounded"]},
+			"content_margin": [22, 5, 17, 4]
+		},
+		{
+			// nomi dei file nelle tab
+			"class": "tab_label",
+			"font.face": "Ubuntu Sans",
+			"font.size": 14
+		},
+		{
+			// tab del file attivo in grassetto
+			"class": "tab_label",
+			"parents": [{"class": "tab_control", "attributes": ["selected"]}],
+			"font.bold": true
+		},
+		{
+			// annulla la colorazione delle tab inattive di Claude Code IDE (che
+			// mostra lo sfondo del file di ogni tab): torna al comportamento
+			// standard, tab inattive tutte dello stesso colore della barra
+			"class": "tab_control",
+			"settings": {"file_tab_style": ["", "rounded", "square"]},
+			"attributes": ["!selected"],
+			"layer1.opacity": { "target": 0.0, "speed": 5.0, "interpolation": "smoothstep" },
+			"tint_modifier": "transparent"
+		},
+		{
+			"class": "tab_control",
+			"settings": {"file_tab_style": ["", "rounded", "square"]},
+			"attributes": ["!selected", "hover"],
+			"layer1.opacity": { "target": 0.6, "speed": 5.0, "interpolation": "smoothstep" }
+		},
+		{
+			"class": "tab_control",
+			"settings": {"file_tab_style": ["", "rounded", "square"]},
+			"attributes": ["!selected", "hover", "file_light"],
+			"layer1.opacity": { "target": 0.4, "speed": 5.0, "interpolation": "smoothstep" }
+		},
+		{
+			// altezza della barra di stato: [sinistra, sopra, destra, sotto]
+			// (default [8, 0, 8, 0])
+			"class": "status_bar",
+			"content_margin": [8, 4, 8, 4]
+		},
+		{
+			// testi della barra di stato (default 11)
+			"class": "label_control",
+			"parents": [{"class": "status_bar"}],
+			"font.size": 13
+		},
+		{
+			// contatore delle modifiche git accanto al branch (default 9)
+			"class": "vcs_changes_annotation",
+			"font.size": 11
+		}
+	]
+}

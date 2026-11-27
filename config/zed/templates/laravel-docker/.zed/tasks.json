@@ -1,0 +1,31 @@
+// Task del progetto (Ctrl+Shift+P → "task: spawn"), eseguiti nel container docker
+[
+  {
+    "label": "Test (artisan)",
+    "command": "docker compose exec -T web php artisan test",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Test file corrente (artisan)",
+    "command": "docker compose exec -T web php artisan test \"$ZED_RELATIVE_FILE\"",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "PHPStan (progetto)",
+    "command": "docker compose exec -T web vendor/bin/phpstan analyse --no-progress --memory-limit=1G",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Shell nel container web",
+    "command": "docker compose exec web bash",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "reveal": "always"
+  }
+]

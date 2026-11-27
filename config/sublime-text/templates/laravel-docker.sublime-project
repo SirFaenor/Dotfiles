@@ -1,0 +1,46 @@
+{
+  "folders": [
+    {
+      "path": "${folder}"
+    }
+  ],
+  "settings": {
+    "project_color": "${color}",
+    "tab_size": 4,
+    "translate_tabs_to_spaces": true,
+    "rulers": [
+      120
+    ],
+    "LSP": {
+      "LSP-intelephense": {
+        "settings": {
+          "intelephense.environment.phpVersion": "8.3.0"
+        }
+      }
+    },
+    "run_on_save": [
+      {
+        "name": "php-cs-fixer",
+        "selector": "embedding.php",
+        "cmd": "docker compose exec -T web vendor/bin/php-cs-fixer fix --quiet --config .php-cs-fixer.dist.php /var/www/html/${relative_file}",
+        "reload": true
+      },
+      {
+        "name": "PHPStan",
+        "selector": "embedding.php",
+        "cmd": "docker compose exec -T web vendor/bin/phpstan analyse --error-format=raw --no-progress --memory-limit=1G /var/www/html/${relative_file}",
+        "errors": "^(?P<file>[^:]+):(?P<line>\\d+):(?P<message>.*)$",
+        "path_prefix": "/var/www/html/",
+        "timeout": 60
+      }
+    ]
+  },
+  "build_systems": [
+    {
+      "name": "Test (artisan)",
+      "shell_cmd": "docker compose exec -T web php artisan test",
+      "working_dir": "$folder",
+      "selector": "source.php, embedding.php"
+    }
+  ]
+}

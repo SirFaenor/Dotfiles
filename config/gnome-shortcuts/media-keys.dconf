@@ -1,0 +1,8 @@
+[/]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/emote/']
+play=['<Control><Alt>p']
+
+[custom-keybindings/emote]
+binding='<Super>period'
+command='emote'
+name='Emote'

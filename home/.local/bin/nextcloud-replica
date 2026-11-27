@@ -1,0 +1,87 @@
+#!/bin/bash
+#
+# Replica del Nextcloud remoto sul disco esterno "Storage 6".
+# Avviato automaticamente da nextcloud-replica.service quando il disco viene montato;
+# si può lanciare anche a mano (argomenti extra passati a rclone, es. --dry-run).
+# `nextcloud-replica --status` mostra se è in corso e l'avanzamento dell'ultimo run.
+#
+# Struttura sul disco:
+#   Nextcloud_Replica/mirror/            copia speculare del server
+#   Nextcloud_Replica/_versions/<data>/  file cancellati o sovrascritti in quel run
+#   Nextcloud_Replica/_logs/<data>.log   log di rclone
+#
+# Cartelle escluse: ~/Dotfiles/config/nextcloud-replica/exclude.txt
+#
+# Il remote rclone "nextcloud" (WebDAV) va creato una volta con `rclone config`
+# usando una password per app di Nextcloud.
+
+set -euo pipefail
+
+REMOTE="nextcloud:"
+MOUNTPOINT="/media/sirfaenor/Storage 6"
+BASE="$MOUNTPOINT/Nextcloud_Replica"
+STAMP=$(date +%Y-%m-%d_%H%M%S)
+LOG="$BASE/_logs/$STAMP.log"
+EXCLUDE="$HOME/Dotfiles/config/nextcloud-replica/exclude.txt"
+LOCK="${XDG_RUNTIME_DIR:-/tmp}/nextcloud-replica.lock"
+
+notify() { notify-send -a "Nextcloud replica" -i drive-harddisk "$@" 2>/dev/null || true; }
+die() { echo "ERRORE: $1" >&2; notify -u critical "Replica Nextcloud non eseguita" "$1"; exit 1; }
+# ultima riga di statistiche di rclone (es. "12 GiB / 56 GiB, 22%, 8 MiB/s, ETA 1h28m")
+last_stats() { grep -E ', ETA ' "$1" | tail -1 | sed -E 's/^.*(NOTICE|INFO) *: *//' || true; }
+
+status() {
+    if [ -e "$LOCK" ] && ! flock -n "$LOCK" true; then
+        echo "Stato:     IN CORSO"
+    else
+        echo "Stato:     non in corso"
+    fi
+    mountpoint -q "$MOUNTPOINT" || { echo "Disco:     $MOUNTPOINT non montato"; return; }
+    local log
+    log=$(ls -t "$BASE/_logs/"*.log 2>/dev/null | head -1 || true)
+    [ -n "$log" ] || { echo "Nessun log in $BASE/_logs"; return; }
+    echo "Log:       $log"
+    echo "Ultima riga: $(tail -1 "$log" | cut -c1-19)"
+    echo "Avanzamento: $(last_stats "$log")"
+    echo "Errori:    $(grep -c ' ERROR : ' "$log" || true)"
+    echo
+    echo "Per seguirlo dal vivo: tail -f \"$log\""
+}
+
+if [ "${1:-}" = "--status" ]; then
+    status
+    exit 0
+fi
+
+# Mai scrivere sul disco interno: il percorso deve essere un mount reale con la cartella di replica
+mountpoint -q "$MOUNTPOINT" || die "$MOUNTPOINT non è montato"
+[ -d "$BASE" ] || die "$BASE non esiste sul disco"
+[ -f "$EXCLUDE" ] || die "file di esclusioni $EXCLUDE mancante"
+command -v rclone >/dev/null || die "rclone non installato"
+rclone listremotes | grep -qx "$REMOTE" || die "remote rclone '$REMOTE' non configurato"
+
+# Un solo run alla volta
+exec 9>"$LOCK"
+flock -n 9 || die "replica già in corso"
+
+mkdir -p "$BASE/mirror" "$BASE/_versions" "$BASE/_logs"
+
+notify "Replica Nextcloud avviata" "Non scollegare $(basename "$MOUNTPOINT")"
+echo "Replica $REMOTE -> $BASE/mirror (log: $LOG)"
+
+if rclone sync "$REMOTE" "$BASE/mirror" \
+    --backup-dir "$BASE/_versions/$STAMP" \
+    --exclude-from "$EXCLUDE" \
+    --transfers 4 \
+    --checkers 8 \
+    --stats 1m --stats-one-line -v \
+    --log-file "$LOG" \
+    "$@"; then
+    rmdir "$BASE/_versions/$STAMP" 2>/dev/null || true  # nessun file versionato in questo run
+    summary=$(last_stats "$LOG")
+    echo "Completata. $summary"
+    notify "Replica Nextcloud completata" "$summary"
+else
+    rc=$?
+    die "rclone è uscito con codice $rc, vedi $LOG"
+fi

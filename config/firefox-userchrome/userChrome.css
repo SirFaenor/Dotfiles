@@ -1,0 +1,13 @@
+/* Linea colorata del container (schede verticali, design Nova):
+ * con la sidebar espansa occupa tutta la larghezza della scheda; qui resta
+ * lunga quanto in modalità compressa, cioè sopra la sola favicon. */
+#tabbrowser-tabs[orient="vertical"]
+  .tabbrowser-tab[usercontextid]
+  > .tab-stack
+  > .tab-background
+  > .tab-context-line {
+  width: calc(var(--tab-collapsed-background-width) - 2 * var(--tab-context-line-inline-offset)) !important;
+  /* senza sfumatura a destra: su una linea così corta la farebbe sparire */
+  background-image: none !important;
+  background-color: var(--identity-stroke-color) !important;
+}

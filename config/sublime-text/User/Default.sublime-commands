@@ -1,0 +1,4 @@
+[
+	{ "caption": "Git: Apri gitg", "command": "open_gitg" },
+	{ "caption": "Progetto: crea da template", "command": "project_from_template" }
+]

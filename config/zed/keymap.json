@@ -1,0 +1,123 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-shift-p": "command_palette::Toggle",
+      "ctrl-shift-p": "command_palette::Toggle",
+      "cmd-b": "workspace::ToggleLeftDock",
+      "ctrl-b": "workspace::ToggleLeftDock",
+      "cmd-shift-e": "project_panel::ToggleFocus",
+      "ctrl-shift-e": "project_panel::ToggleFocus",
+      "cmd-t": "terminal_panel::ToggleFocus",
+      "ctrl-t": "terminal_panel::ToggleFocus",
+      "cmd-shift-t": "task::Spawn",
+      "ctrl-shift-t": "task::Spawn",
+      "cmd-k cmd-s": "workspace::SaveAll",
+      "ctrl-k ctrl-s": "workspace::SaveAll"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-shift-i": "editor::Format",
+      "ctrl-shift-i": "editor::Format",
+      "cmd-d": "editor::SelectNext",
+      "ctrl-d": "editor::SelectNext",
+      "cmd-shift-l": "editor::SelectAllMatches",
+      "ctrl-shift-l": "editor::SelectAllMatches",
+      "cmd-/": "editor::ToggleComments",
+      "ctrl-/": "editor::ToggleComments",
+      "cmd-shift-d": "editor::DuplicateLineDown",
+      "ctrl-shift-d": "editor::DuplicateLineDown",
+      "cmd-shift-k": "editor::DeleteLine",
+      "ctrl-shift-k": "editor::DeleteLine",
+      "alt-up": "editor::MoveLineUp",
+      "alt-down": "editor::MoveLineDown",
+      "cmd-shift-f": "workspace::NewSearch",
+      "ctrl-shift-f": "workspace::NewSearch",
+      "cmd-p": "file_finder::Toggle",
+      "ctrl-p": "file_finder::Toggle",
+      "cmd-shift-o": "outline::Toggle",
+      "ctrl-shift-o": "outline::Toggle"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "cmd-t": "terminal_panel::ToggleFocus",
+      "ctrl-t": "terminal_panel::ToggleFocus",
+      "cmd-w": "pane::CloseActiveItem",
+      "ctrl-w": "pane::CloseActiveItem",
+      "cmd-k": "terminal::Clear",
+      "ctrl-k": "terminal::Clear"
+    }
+  },
+  {
+    "context": "ProjectPanel",
+    "bindings": {
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "r": "project_panel::Rename",
+      "delete": "project_panel::Delete",
+      "backspace": "project_panel::Delete",
+      "cmd-c": "project_panel::Copy",
+      "ctrl-c": "project_panel::Copy",
+      "cmd-x": "project_panel::Cut",
+      "ctrl-x": "project_panel::Cut",
+      "cmd-v": "project_panel::Paste",
+      "ctrl-v": "project_panel::Paste"
+    }
+  },
+  // scorciatoie riprese dalla configurazione di Sublime Text
+  {
+    "context": "Workspace",
+    "bindings": {
+      // mostra/nasconde il pannello del terminale (se è vuoto ne apre uno nella cartella del progetto)
+      "ctrl-\\": "terminal_panel::Toggle",
+      // Claude Code in un nuovo terminale (task "Claude" in tasks.json)
+      "ctrl-shift-\\": ["task::Spawn", { "task_name": "Claude" }],
+      // lazygit in un terminale sul repository del progetto (task "Lazygit" in tasks.json),
+      // con il pannello del terminale già massimizzato
+      "ctrl-alt-g": ["action::Sequence", [["task::Spawn", { "task_name": "Lazygit" }], "workspace::ToggleZoom"]],
+      // elenco delle tab aperte
+      "ctrl-shift-tab": "tab_switcher::Toggle",
+      // pannello git (status, stage, commit)
+      "ctrl-shift-g": "git_panel::ToggleFocus",
+      // apertura rapida dei file (come Ctrl+E in VS Code)
+      "ctrl-e": "file_finder::Toggle"
+    }
+  },
+  {
+    // il keymap base VS Code lega ctrl-\ a "pane::SplitRight" (divide l'editor) in un contesto più
+    // interno di Workspace: la scorciatoia del terminale va ridefinita anche in Pane ed Editor
+    // (stessa cosa per ctrl-alt-g, che da Workspace non scattava nell'editor)
+    "context": "Pane || Editor",
+    "bindings": {
+      "ctrl-\\": "terminal_panel::Toggle",
+      "ctrl-alt-g": ["action::Sequence", [["task::Spawn", { "task_name": "Lazygit" }], "workspace::ToggleZoom"]]
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      // apertura rapida dei file anche dal terminale (al posto di "fine riga" della shell)
+      "ctrl-e": "file_finder::Toggle",
+      // chiude il pannello anche dal terminale (al posto di SIGQUIT della shell)
+      "ctrl-\\": "terminal_panel::Toggle"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      // inizio/fine riga, anche estendendo la selezione (al posto dei salti per sotto-parola)
+      "alt-left": ["editor::MoveToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": false }],
+      "alt-shift-left": ["editor::SelectToBeginningOfLine", { "stop_at_soft_wraps": true, "stop_at_indent": false }],
+      "alt-right": ["editor::MoveToEndOfLine", { "stop_at_soft_wraps": true }],
+      "alt-shift-right": ["editor::SelectToEndOfLine", { "stop_at_soft_wraps": true }],
+      // commenta/decommenta riga (tastiera italiana: "/" è Shift+7)
+      "ctrl-7": "editor::ToggleComments",
+      // commento a blocco (/* */)
+      "ctrl-shift-7": "editor::ToggleBlockComments"
+    }
+  }
+]

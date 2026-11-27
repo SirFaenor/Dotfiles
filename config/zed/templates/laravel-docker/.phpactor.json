@@ -1,0 +1,7 @@
+{
+    "$schema": "/phpactor.schema.json",
+    "language_server_phpstan.enabled": true,
+    "language_server_phpstan.bin": "%project_root%/.zed/phpstan-docker.php",
+    "language_server_php_cs_fixer.enabled": false,
+    "language_server_worse_reflection.diagnostics.enable": false
+}

@@ -1,0 +1,27 @@
+{
+    "name": "Manu",
+    "theme_colors": {
+        "background": "#2E3436",
+        "foreground": "#D3D7CF",
+        "caret": "#D3D7CF",
+        "block_caret": "#D3D7CF",
+        "selection": "#555753",
+        "selection_foreground": "#EEEEEC",
+        "black": "#2E3436",
+        "red": "#CC0000",
+        "green": "#4E9A06",
+        "brown": "#C4A000",
+        "blue": "#3465A4",
+        "magenta": "#75507B",
+        "cyan": "#06989A",
+        "white": "#D3D7CF",
+        "light_black": "#555753",
+        "light_red": "#EF2929",
+        "light_green": "#8AE234",
+        "light_brown": "#FCE94F",
+        "light_blue": "#729FCF",
+        "light_magenta": "#AD7FA8",
+        "light_cyan": "#34E2E2",
+        "light_white": "#EEEEEC"
+    }
+}

@@ -1,0 +1,148 @@
+## alias
+#alias dcup='docker compose up -d'
+
+up() {
+    docker compose up -d "$@"
+}
+
+upfr() {
+    docker compose up -d --force-recreate "$@"
+}
+
+down() {
+    docker compose stop
+}
+
+# connect to a bash inside a named container ("$1")
+dbash() {
+    docker compose exec -it "$1" /bin/bash
+}
+
+
+function dstan()
+{
+ docker compose exec -it web vendor/bin/phpstan analyze $@
+}
+
+function dfix()
+{
+ docker compose exec -it web vendor/bin/php-cs-fixer fix --config .php-cs-fixer.dist.php $@
+}
+
+
+# forward any command to a docker-compose container called "web" in the current directory
+function d() {
+    docker compose exec -it web $@
+}
+
+# forward any command to a docker-compose container called "node" in the current directory
+function dnode() {
+    docker compose exec -it node $@
+}
+
+# forward any artisan command to a docker-compose container called "web" in the current directory
+function da() {
+
+    if [[ $1 == 'mt' ]]; then
+        docker compose exec -it web php artisan migrate --database=testing ${@:2}
+        return 1
+    fi
+    if [[ $1 == 'mtr' ]]; then
+        docker compose exec -it web php artisan migrate:rollback --database=testing ${@:2}
+        return 1
+    fi
+
+    if [[ $1 == 'm' ]]; then
+        docker compose exec -it web php artisan migrate ${@:2}
+        return 1
+    fi
+    if [[ $1 == 'mr' ]]; then
+        docker compose exec -it web php artisan migrate:rollback ${@:2}
+        return 1
+    fi
+
+    docker compose exec -it web php artisan $@
+}
+
+
+# artisan command with xdebug enabled
+dax() {
+    docker compose exec -it web php -d xdebug.start_with_request=yes artisan "$@"
+}
+
+# php unit tests
+dpu() {
+    docker compose exec -it web php vendor/phpunit/phpunit/phpunit "$@"
+}
+dpux() {
+    docker compose exec -it web php -d xdebug.start_with_request=yes vendor/phpunit/phpunit/phpunit "$@"
+}
+
+# start laravel dump server
+ds() {
+    da dump-server "$@"
+}
+
+
+# shortcut for "docker compose"
+function dc() {
+    docker compose "$@"
+}
+
+# connect to a bash inside a named container ("$1")
+function dockerbash() {
+    docker exec -it "$1" /bin/bash
+}
+
+# shortcut for command to import links and translations
+function dlang()
+{
+	da lintilla:links-import
+	da lintilla:translations-import
+}
+
+function color()
+{
+    bash ~/Scripts/color_mode.sh
+}
+
+# imposta il comportamento del lid switch a batteria (default: suspend)
+# Uso: lidbat [ignore|suspend|hibernate|hybrid-sleep|suspend-then-hibernate|lock|poweroff]
+function lidbat()
+{
+    bash ~/Scripts/set-lid-battery.sh "$@"
+}
+
+# sshartisan: esegue un comando artisan su un host remoto via SSH.
+# Sull'hosting Aruba la shell interattiva è disabilitata, ma l'esecuzione
+# di comandi inline è permessa: questa funzione sfrutta quella modalità.
+#
+#   Uso:     sshartisan <nome-host> <comando artisan...>
+#   Esempio: sshartisan retezeroseisviluppo.it migrate --status
+#            sshartisan retezeroseisviluppo.it cache:clear
+#
+# Il path del progetto sul server segue il pattern standard Aruba
+#   /web/htdocs/www.<host>/home
+# Override con la variabile SSHARTISAN_PATH se diverso.
+# Il binario PHP è "php" di default; override con SSHARTISAN_PHP (es. php8.2).
+sshartisan() {
+    if [ "$#" -lt 2 ]; then
+        echo "Uso: sshartisan <nome-host> <comando artisan...>" >&2
+        echo "Esempio: sshartisan retezeroseisviluppo.it migrate --status" >&2
+        return 1
+    fi
+
+    local host="$1"; shift
+    local remote_path="${SSHARTISAN_PATH:-/web/htdocs/www.${host}/home}"
+    local php_bin="${SSHARTISAN_PHP:-php}"
+
+    # Comando remoto: entra nella root del progetto e lancia artisan.
+    # Ogni argomento viene quotato per il shell remoto.
+    local cmd="cd $(printf '%q' "$remote_path") && $php_bin artisan"
+    local arg
+    for arg in "$@"; do
+        cmd="$cmd $(printf '%q' "$arg")"
+    done
+
+    ssh "$host" "$cmd"
+}

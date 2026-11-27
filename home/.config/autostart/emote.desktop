@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Emote
+Exec=/snap/bin/emote
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

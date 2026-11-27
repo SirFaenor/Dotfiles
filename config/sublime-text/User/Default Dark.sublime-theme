@@ -1,0 +1,27 @@
+// Override del tema scuro: il resto è ereditato da Default.sublime-theme.
+// Qui serve solo ad annullare la colorazione delle tab inattive di Claude
+// Code IDE, che il pacchetto applica anche a "Default Dark".
+{
+	"rules":
+	[
+		{
+			"class": "tab_control",
+			"settings": {"file_tab_style": ["", "rounded", "square"]},
+			"attributes": ["!selected"],
+			"layer1.opacity": { "target": 0.0, "speed": 5.0, "interpolation": "smoothstep" },
+			"tint_modifier": "transparent"
+		},
+		{
+			"class": "tab_control",
+			"settings": {"file_tab_style": ["", "rounded", "square"]},
+			"attributes": ["!selected", "hover"],
+			"layer1.opacity": { "target": 0.6, "speed": 5.0, "interpolation": "smoothstep" }
+		},
+		{
+			"class": "tab_control",
+			"settings": {"file_tab_style": ["", "rounded", "square"]},
+			"attributes": ["!selected", "hover", "file_light"],
+			"layer1.opacity": { "target": 0.4, "speed": 5.0, "interpolation": "smoothstep" }
+		}
+	]
+}

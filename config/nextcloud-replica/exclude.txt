@@ -1,0 +1,16 @@
+# Esclusioni per nextcloud-replica (sintassi filtri rclone, una regola per riga).
+# Lo "/" iniziale ancora il percorso alla radice del Nextcloud, "/**" include tutto il contenuto.
+#   /Cartella/**            esclude una cartella di primo livello
+#   /Cartella/Sotto/**      esclude una sottocartella
+#   *.tmp                   esclude un pattern ovunque
+#
+# Nota: ciò che è già sul disco ed escluso dopo NON viene cancellato dalla replica.
+
+/Backups/**
+/Installazioni/**
+/Music/**
+node_modules/**
+.git/**
+
+# TEMPORANEO: escluso dal primo giro, togliere per includerlo nei successivi
+/Foto - Memorie/**

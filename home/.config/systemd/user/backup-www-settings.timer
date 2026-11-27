@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup giornaliero dei file di configurazione dei progetti www
+
+[Timer]
+OnCalendar=*-*-* 17:30:00
+# se alle 17:30 il pc era spento, recupera al primo avvio successivo
+Persistent=true
+
+[Install]
+WantedBy=timers.target
