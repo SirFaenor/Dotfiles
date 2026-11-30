@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+count=${1:-1}
+for ((i=0; i<count; i++)); do
+  shuf /usr/share/dict/words | grep -E '^[a-z]{4,8}$' | head -n 2 | paste -sd '-'
+done
