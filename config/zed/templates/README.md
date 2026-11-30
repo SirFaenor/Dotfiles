@@ -15,8 +15,10 @@ come quelli nati da base.atrio.
 - `.zed/tasks.json`: test con artisan, PHPStan su tutto il progetto, shell nel container.
 - `.phpactor.json`: PHPStan attivo tramite il ponte, php-cs-fixer di phpactor spento, diagnostiche
   proprie di phpactor spente (non conoscono i metodi magici di Laravel: falsi errori su scope, where…).
+- `.mcp.json`: server MCP Laravel Boost per Claude Code, eseguito nel container (serve `laravel/boost`
+  installato e il container avviato; di solito è in `.gitignore`, quindi va creato su ogni macchina).
 
-Da adattare se serve: nome del servizio (`web`), file di configurazione del fixer
+Da adattare se serve: nome del servizio (`web`, anche in `.mcp.json`), file di configurazione del fixer
 (`.php-cs-fixer.dist.php`; con pint il comando diventa `vendor/bin/pint --quiet "$f" >&2`),
 `PHPSTAN_DOCKER_SERVICE` / `PHPSTAN_DOCKER_WORKDIR` per il ponte.
 

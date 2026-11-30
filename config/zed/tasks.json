@@ -194,6 +194,19 @@
     "show_command": false
   },
   {
+    // Gitnuro (flatpak) aperto sul repository del progetto. Lo script di avvio del flatpak
+    // (/app/bin/gitnuro) scarta gli argomenti, quindi si lancia direttamente il jar per potergli
+    // passare la cartella; setsid lo stacca dal terminale, così il task termina subito
+    "label": "Gitnuro",
+    "command": "setsid -f flatpak run --command=/app/jre/bin/java com.jetpackduba.Gitnuro -jar /app/share/Gitnuro.jar \"$ZED_WORKTREE_ROOT\" --flatpak >/dev/null 2>&1",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": true,
+    "reveal": "never",
+    "hide": "always",
+    "show_summary": false,
+    "show_command": false
+  },
+  {
     "label": "Configura progetto da template: laravel-docker",
     "command": "src=~/.config/zed/templates/laravel-docker; cd \"$ZED_WORKTREE_ROOT\" && (cd \"$src\" && find . -type f) | while read -r f; do if [ -e \"$f\" ]; then echo \"già presente, non sovrascritto: $f\"; else mkdir -p \"$(dirname \"$f\")\" && cp \"$src/$f\" \"$f\" && echo \"copiato: $f\"; fi; done; echo; echo 'Fatto. Ctrl+Shift+P → \"editor: restart language server\"'",
     "use_new_terminal": false,

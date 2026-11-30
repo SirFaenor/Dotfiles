@@ -76,9 +76,8 @@
       "ctrl-\\": "terminal_panel::Toggle",
       // Claude Code in un nuovo terminale (task "Claude" in tasks.json)
       "ctrl-shift-\\": ["task::Spawn", { "task_name": "Claude" }],
-      // lazygit in un terminale sul repository del progetto (task "Lazygit" in tasks.json),
-      // con il pannello del terminale già massimizzato
-      "ctrl-alt-g": ["action::Sequence", [["task::Spawn", { "task_name": "Lazygit" }], "workspace::ToggleZoom"]],
+      // Gitnuro sul repository del progetto (task "Gitnuro" in tasks.json)
+      "ctrl-alt-g": ["task::Spawn", { "task_name": "Gitnuro" }],
       // elenco delle tab aperte
       "ctrl-shift-tab": "tab_switcher::Toggle",
       // pannello git (status, stage, commit)
@@ -94,7 +93,7 @@
     "context": "Pane || Editor",
     "bindings": {
       "ctrl-\\": "terminal_panel::Toggle",
-      "ctrl-alt-g": ["action::Sequence", [["task::Spawn", { "task_name": "Lazygit" }], "workspace::ToggleZoom"]]
+      "ctrl-alt-g": ["task::Spawn", { "task_name": "Gitnuro" }]
     }
   },
   {
