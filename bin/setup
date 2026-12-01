@@ -75,6 +75,9 @@ fi
 
 # md-to-pdf: conversione Markdown -> PDF (richiede python3-markdown e Chrome/Chromium)
 ln -sf ~/Dotfiles/Scripts/tools/md-to-pdf.sh ~/.local/bin/md-to-pdf
+# script Nautilus (tasto destro → Script → Converti in PDF) che usa md-to-pdf
+mkdir -p ~/.local/share/nautilus/scripts
+ln -sf "$DOTFILES_DIR/home/.local/share/nautilus/scripts/Converti in PDF" ~/.local/share/nautilus/scripts/"Converti in PDF"
 
 # nextcloud-replica: replica del Nextcloud su "Storage 6" al collegamento del disco
 # (richiede rclone e il remote "nextcloud" creato con `rclone config`)

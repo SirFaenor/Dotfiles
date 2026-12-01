@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+#
+# Script Nautilus: converte in PDF i file Markdown selezionati usando md-to-pdf.
+# Il PDF viene creato accanto al file sorgente, con lo stesso nome.
+#
+
+MD_TO_PDF="$HOME/.local/bin/md-to-pdf"
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+
+notify() {
+    notify-send --app-name="Markdown → PDF" --icon="$1" "$2" "$3" 2>/dev/null || true
+}
+
+if [[ ! -x "$MD_TO_PDF" ]]; then
+    notify dialog-error "md-to-pdf non trovato" "$MD_TO_PDF"
+    exit 1
+fi
+
+ok=0
+fail=0
+skipped=0
+last_pdf=""
+
+while IFS= read -r file; do
+    [[ -z "$file" ]] && continue
+    case "${file,,}" in
+        *.md|*.markdown) ;;
+        *) skipped=$((skipped + 1)); continue ;;
+    esac
+
+    pdf="${file%.*}.pdf"
+    if err="$("$MD_TO_PDF" "$file" "$pdf" 2>&1)"; then
+        ok=$((ok + 1))
+        last_pdf="$pdf"
+    else
+        fail=$((fail + 1))
+        notify dialog-error "Conversione fallita: $(basename "$file")" "$(tail -n 5 <<<"$err")"
+    fi
+done <<<"$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS"
+
+if (( ok == 1 && fail == 0 )); then
+    notify document-save "PDF creato" "$(basename "$last_pdf")"
+elif (( ok > 1 )); then
+    notify document-save "PDF creati: $ok" "$( (( fail > 0 )) && echo "Errori: $fail")"
+elif (( ok == 0 && fail == 0 && skipped > 0 )); then
+    notify dialog-warning "Nessun file Markdown selezionato" "Seleziona file .md o .markdown"
+fi
