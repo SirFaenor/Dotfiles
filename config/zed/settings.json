@@ -1,6 +1,5 @@
 {
-    // ogni progetto nella sua finestra (le finestre si organizzano con gli spazi di lavoro di GNOME):
-    // con "existing_window" i progetti si accumulano nella stessa finestra e la barra dei thread li mostra tutti
+    "diff_view_style": "split",
     "context_servers": {
         "laravel-boost": {
             "enabled": true,
@@ -17,6 +16,8 @@
             ],
         },
     },
+    // ogni progetto nella sua finestra (le finestre si organizzano con gli spazi di lavoro di GNOME):
+    // con "existing_window" i progetti si accumulano nella stessa finestra e la barra dei thread li mostra tutti
     "cli_default_open_behavior": "new_window",
     "default_open_behavior": "new_window",
     "agent_servers": {
@@ -100,7 +101,7 @@
     "buffer_font_family": "Cascadia Code",
     // niente legature (=> != === ecc. restano caratteri separati)
     "buffer_font_features": { "calt": false, "liga": false },
-    "buffer_font_size": 22.5,
+    "buffer_font_size": 22,
     "ui_font_size": 23,
     // pannello agent (anche agenti esterni via ACP, es. Claude): testo delle risposte e
     // campo dei messaggi/blocchi di codice, che di default è a 12
