@@ -8,7 +8,7 @@ TryExec=/home/sirfaenor/.local/zed.app/bin/zed
 StartupNotify=true
 StartupWMClass=dev.zed.Zed
 Exec=/home/sirfaenor/.local/zed.app/bin/zed %U
-Icon=zed-orange
+Icon=zed-sage
 Categories=Utility;TextEditor;Development;IDE;
 Keywords=zed;
 # To add Zed to "Open Folder With..." context menu, add `inode/directory` to the MimeType field (semicolon separated)

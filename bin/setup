@@ -121,10 +121,11 @@ ln -sf "$DOTFILES_DIR/config/sublime-text/bluloco" ~/.config/sublime-text/Packag
 # Zed: cartella di configurazione (settings, keymap, tasks, snippet)
 rm -rf ~/.config/zed
 ln -sf "$DOTFILES_DIR/config/zed" ~/.config/zed
-# Zed: launcher con icona arancione (fuori da ~/.local/zed.app, che gli aggiornamenti sovrascrivono)
+# Zed: launcher con icona verde salvia (fuori da ~/.local/zed.app, che gli aggiornamenti sovrascrivono)
 mkdir -p ~/.local/share/icons/hicolor/512x512/apps
 ln -sf "$DOTFILES_DIR/home/.local/share/applications/dev.zed.Zed.desktop" ~/.local/share/applications/dev.zed.Zed.desktop
-ln -sf "$DOTFILES_DIR/home/.local/share/icons/hicolor/512x512/apps/zed-orange.png" ~/.local/share/icons/hicolor/512x512/apps/zed-orange.png
+ln -sf "$DOTFILES_DIR/home/.local/share/icons/hicolor/512x512/apps/zed-sage.png" ~/.local/share/icons/hicolor/512x512/apps/zed-sage.png
+rm -f ~/.local/share/icons/hicolor/512x512/apps/zed-orange.png  # vecchia icona arancione
 
 # Firefox: sidebar fissata aperta sulle finestre larghe (autoconfig, richiede sudo)
 if [ -d /usr/lib/firefox ]; then
