@@ -207,8 +207,10 @@
     "show_command": false
   },
   {
+    // File del template laravel-docker (solo quelli che mancano) + PHPStan e php-cs-fixer con
+    // bin/php-quality.sh di runtimes (scripts/template-laravel-docker.sh): servono i container avviati
     "label": "Configura progetto da template: laravel-docker",
-    "command": "src=~/.config/zed/templates/laravel-docker; cd \"$ZED_WORKTREE_ROOT\" && (cd \"$src\" && find . -type f) | while read -r f; do if [ -e \"$f\" ]; then echo \"già presente, non sovrascritto: $f\"; else mkdir -p \"$(dirname \"$f\")\" && cp \"$src/$f\" \"$f\" && echo \"copiato: $f\"; fi; done; echo; echo 'Fatto. Ctrl+Shift+P → \"editor: restart language server\"'",
+    "command": "cd \"$ZED_WORKTREE_ROOT\" && bash ~/.config/zed/scripts/template-laravel-docker.sh",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always",
@@ -216,11 +218,11 @@
   },
   {
     // Ambiente docker del progetto (web server, php, database) con bin/docker-config.sh di runtimes,
-    // scaricato da GitHub a ogni esecuzione (scripts/runtimes-docker-config.sh): rigenera da zero
+    // scaricato da GitHub a ogni esecuzione (scripts/runtimes.sh): rigenera da zero
     // docker-compose.yaml, web.dockerfile e (con nginx) default.conf e aggiorna il .env.
     // Interattivo, quindi gira in un terminale nuovo
     "label": "Configura docker del progetto (runtimes)",
-    "command": "cd \"$ZED_WORKTREE_ROOT\" && bash ~/.config/zed/scripts/runtimes-docker-config.sh",
+    "command": "cd \"$ZED_WORKTREE_ROOT\" && bash ~/.config/zed/scripts/runtimes.sh docker-config.sh",
     "use_new_terminal": true,
     "allow_concurrent_runs": false,
     "reveal": "always",

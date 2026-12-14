@@ -1,15 +1,25 @@
 #!/bin/bash
 #
-# Configura l'ambiente docker del progetto corrente (web server, php, database) con lo script
-# bin/docker-config.sh del repo atrioteam/runtimes, scaricato da GitHub a ogni esecuzione.
-# Usato dal task globale di Zed "Configura docker del progetto (runtimes)".
+# Esegue uno script di bin/ del repo atrioteam/runtimes sul progetto corrente, scaricando runtimes
+# da GitHub a ogni esecuzione. Usato dai task globali di Zed, es.:
+#   docker-config.sh  ambiente docker (web server, php, database)
+#   php-quality.sh    PHPStan (Larastan) e php-cs-fixer
 #
 # Uso, dalla root del progetto e nella shell HOST:
-#   ~/.config/zed/scripts/runtimes-docker-config.sh [argomenti di docker-config.sh]
-# - versione di runtimes (default: master): RUNTIMES_REF=<branch|tag|commit> ...
+#   ~/.config/zed/scripts/runtimes.sh <script> [argomenti dello script]
+# - versione di runtimes (default: master):          RUNTIMES_REF=<branch|tag|commit> ...
+# - copia locale di runtimes (per provare modifiche): RUNTIMES_DIR=<percorso> ...
 #
 
 set -e
+
+SCRIPT="$1"
+shift || true
+[[ "$SCRIPT" =~ ^[A-Za-z0-9._-]+\.sh$ ]] || { echo "Uso: $0 <script di bin/ di runtimes> [argomenti]" >&2; exit 1; }
+
+if [ -n "$RUNTIMES_DIR" ]; then
+    exec bash "$RUNTIMES_DIR/bin/$SCRIPT" "$@"
+fi
 
 RUNTIMES_REPO=atrioteam/runtimes
 RUNTIMES_REF="${RUNTIMES_REF:-master}"
@@ -33,9 +43,9 @@ trap 'rm -rf "$TMP"' EXIT
 curl -fsSL --max-time 60 "https://codeload.github.com/$RUNTIMES_REPO/tar.gz/$SHA" \
     | tar -xz -C "$TMP" --strip-components=1 \
     || { echo "ERRORE: download di $RUNTIMES_REPO@$SHA non riuscito" >&2; exit 1; }
-[ -f "$TMP/bin/docker-config.sh" ] \
-    || { echo "ERRORE: $RUNTIMES_REPO@$RUNTIMES_REF non contiene bin/docker-config.sh" >&2; exit 1; }
+[ -f "$TMP/bin/$SCRIPT" ] \
+    || { echo "ERRORE: $RUNTIMES_REPO@$RUNTIMES_REF non contiene bin/$SCRIPT" >&2; exit 1; }
 
 echo "runtimes: $RUNTIMES_REPO@${SHA:0:7}"
 echo
-RUNTIMES_SOURCE="$RUNTIMES_REPO@${SHA:0:7}" bash "$TMP/bin/docker-config.sh" "$@"
+RUNTIMES_SOURCE="$RUNTIMES_REPO@${SHA:0:7}" bash "$TMP/bin/$SCRIPT" "$@"

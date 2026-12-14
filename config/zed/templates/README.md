@@ -18,6 +18,12 @@ come quelli nati da base.atrio.
 - `.mcp.json`: server MCP Laravel Boost per Claude Code, eseguito nel container (serve `laravel/boost`
   installato e il container avviato; di solito è in `.gitignore`, quindi va creato su ogni macchina).
 
+Dopo la copia, il task (`scripts/template-laravel-docker.sh`) configura PHPStan (Larastan) e php-cs-fixer
+con `bin/php-quality.sh` di atrioteam/runtimes, scaricato da GitHub (`scripts/runtimes.sh`): pacchetti
+mancanti, `phpstan.neon.dist`, `.php-cs-fixer.dist.php`, baseline. Servono i container avviati; senza
+docker compose nel progetto va lanciato prima il task "Configura docker del progetto (runtimes)".
+Il task si può rilanciare: non sovrascrive nulla.
+
 Da adattare se serve: nome del servizio (`web`, anche in `.mcp.json`), file di configurazione del fixer
 (`.php-cs-fixer.dist.php`; con pint il comando diventa `vendor/bin/pint --quiet "$f" >&2`),
 `PHPSTAN_DOCKER_SERVICE` / `PHPSTAN_DOCKER_WORKDIR` per il ponte.
