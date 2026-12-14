@@ -2,7 +2,7 @@
     "diff_view_style": "split",
     "context_servers": {
         "laravel-boost": {
-            "enabled": true,
+            "enabled": false,
             "remote": false,
             "command": "docker",
             "args": [
@@ -21,10 +21,20 @@
     "cli_default_open_behavior": "new_window",
     "default_open_behavior": "new_window",
     "agent_servers": {
+        "kilo": {
+            "default_config_options": {
+                "effort": "medium",
+                "mode": "code",
+                "model": "kilo/anthropic/claude-opus-5.5"
+            },
+            "type": "registry"
+        },
         "claude-acp": {
             "default_config_options": {
-                "mode": "plan",
-                "model": "fable",
+                "effort": "default",
+                "ultracode": true,
+                "mode": "auto",
+                "model": "default",
             },
             "type": "registry",
         },
@@ -111,7 +121,7 @@
     "git_commit_buffer_font_size": 20,
     "tab_size": 4,
     "hard_tabs": false,
-    "soft_wrap": "editor_width",
+    "soft_wrap": "none",
     "show_whitespaces": "selection",
     "remove_trailing_whitespace_on_save": true,
     "ensure_final_newline_on_save": true,
@@ -139,31 +149,31 @@
             "auto_indent_on_paste": false,
             "show_edit_predictions": true,
             "tab_size": 4,
-            "format_on_save": "on",
+            "format_on_save": "off",
         },
         "TypeScript": {
             "auto_indent_on_paste": false,
             "show_edit_predictions": true,
             "tab_size": 4,
-            "format_on_save": "on",
+            "format_on_save": "off",
         },
         "Vue": {
             "auto_indent_on_paste": false,
             "show_edit_predictions": true,
             "tab_size": 4,
-            "format_on_save": "on",
+            "format_on_save": "off",
         },
         "CSS": {
             "auto_indent_on_paste": false,
             "show_edit_predictions": true,
             "tab_size": 4,
-            "format_on_save": "on",
+            "format_on_save": "off",
         },
         "JSON": {
             "auto_indent_on_paste": false,
             "show_edit_predictions": true,
             "tab_size": 4,
-            "format_on_save": "on",
+            "format_on_save": "off",
         },
     },
     "lsp": {

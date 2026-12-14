@@ -116,7 +116,9 @@
       // commenta/decommenta riga (tastiera italiana: "/" è Shift+7)
       "ctrl-7": "editor::ToggleComments",
       // commento a blocco (/* */)
-      "ctrl-shift-7": "editor::ToggleBlockComments"
+      "ctrl-shift-7": "editor::ToggleBlockComments",
+      // simboli del file aperto: funzioni, metodi, classi (come Ctrl+R in VS Code; al posto di "apri recenti")
+      "ctrl-r": "outline::Toggle"
     }
   }
 ]
