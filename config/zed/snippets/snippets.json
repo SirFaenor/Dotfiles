@@ -1,0 +1,90 @@
+{
+  "Output route": {
+    "prefix": "b:route",
+    "body": [
+      "{{route('global')}}"
+    ],
+    "description": "Output link blade"
+  },
+  "Output traduzione trans": {
+    "prefix": "b:trans",
+    "body": [
+      "{{trans('global.$0')}}"
+    ],
+    "description": "Output traduzione da funzione trans"
+  },
+  "Tag per traduzione globale": {
+    "prefix": "gtrad",
+    "body": [
+      "<g-trad trad=\"$1\"></g-trad>"
+    ],
+    "description": "Inserisci tag con attribute trad per delimitare testo da tradurre (globale)"
+  },
+  "Tag per traduzione locale": {
+    "prefix": "ltrad",
+    "body": [
+      "<l-trad trad=\"$1\">"
+    ],
+    "description": "Inserisci tag con attribute trad per delimitare testo da tradurre (locale)"
+  },
+  "Long tag php vuoto": {
+    "prefix": "phpl",
+    "body": [
+      "<?php?>"
+    ],
+    "description": "Long tag php"
+  },
+  "Short tag php": {
+    "prefix": "phps",
+    "body": [
+      "<?= $1 ?>"
+    ],
+    "description": "Short tags php"
+  },
+  "Short tag php + LangManager::returnL": {
+    "prefix": "phpsl",
+    "body": [
+      "<?= LangManager::returnL('$1') ?>"
+    ],
+    "description": ""
+  },
+  "Short tag php + route()": {
+    "prefix": "phpsr",
+    "body": [
+      "<?= route('$1') ?>"
+    ],
+    "description": ""
+  },
+  "Short tag php + LangManager::returnT": {
+    "prefix": "phpst",
+    "body": [
+      "<?= LangManager::returnT('$1') ?>"
+    ],
+    "description": ""
+  },
+  "Long tag php": {
+    "prefix": "phpt",
+    "body": [
+      "<?php $1 ?>"
+    ],
+    "description": "Long tags php"
+  },
+  "Sql trad": {
+    "prefix": "sqltrad",
+    "body": [
+      "INSERT INTO lang_trad",
+      "(group_code, code, text_it, text_en, text_fr, text_de, text_es)",
+      "VALUES",
+      "('homepage', '$0meta_title', 'Testo it', '', '', '', ''),",
+      "('homepage', 'meta_description', '', '', '', '', '');"
+    ],
+    "description": "Query per inserimento metatag in tabella lang_trad"
+  },
+  "tilde": {
+    "prefix": "tilde",
+    "body": [
+      "~"
+    ],
+    "description": "Tilde"
+  }
+}

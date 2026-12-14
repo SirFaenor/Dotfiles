@@ -1,0 +1,11 @@
+{
+  "Generic comment": {
+    "prefix": "doc_g",
+    "body": [
+      "/**",
+      " * $0",
+      " */"
+    ],
+    "description": "Commento generico"
+  }
+}

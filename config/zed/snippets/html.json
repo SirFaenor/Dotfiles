@@ -1,0 +1,34 @@
+{
+  "Dump exit": {
+    "prefix": "dump_exit",
+    "body": [
+      "ob_end_clean(); var_dump($1); exit;"
+    ],
+    "description": "var_dump pulendo il buffer"
+  },
+  "Php echo": {
+    "prefix": "echo",
+    "body": [
+      "<?php echo \\$$1 ?>"
+    ],
+    "description": "Echo variabile php"
+  },
+  "Exit pulendo il buffer": {
+    "prefix": "exit_clean",
+    "body": [
+      "ob_end_clean();exit($1);"
+    ],
+    "description": ""
+  },
+  "Picture": {
+    "prefix": "picture",
+    "body": [
+      "<picture>",
+      "    <source media=\"(min-width:1280px)\" srcset=\"img_pink_flowers.jpg\">",
+      "    <source media=\"(min-width:640px)\" srcset=\"img_pink_flowers.jpg\">",
+      "    <img src=\"\" srcset=\"img_pink_flowers.jpg\">",
+      "</picture>"
+    ],
+    "description": "Picture tag"
+  }
+}

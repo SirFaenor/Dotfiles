@@ -1,0 +1,29 @@
+{
+  "media query min width": {
+    "prefix": "mediamin",
+    "body": [
+      "@media (min-width: \\$breakpoint-medium) {",
+      "\t$1",
+      "}"
+    ],
+    "description": "media query min width"
+  },
+  "media query max width": {
+    "prefix": "mediamax",
+    "body": [
+      "@media (max-width: \\$breakpoint-small-max) {",
+      "\t$1",
+      "}"
+    ],
+    "description": "media query max width"
+  },
+  "Generic comment": {
+    "prefix": "doc_g",
+    "body": [
+      "/**",
+      " * $0",
+      " */"
+    ],
+    "description": "Commento generico"
+  }
+}
