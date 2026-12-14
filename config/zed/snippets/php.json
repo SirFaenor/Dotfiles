@@ -15,7 +15,9 @@
   },
   "Route Resource": {
     "prefix": "routeres",
-    "body": ["Route::resource('${1:uri}', ${2:Controller}::class);"],
+    "body": [
+      "Route::resource('${1:uri}', ${2:Controller}::class);"
+    ],
     "description": "Laravel Resource Route"
   },
   "Controller": {
@@ -373,5 +375,95 @@
       "}"
     ],
     "description": "Authorization Policy"
+  },
+  "Generic comment": {
+    "prefix": "doc_g",
+    "body": [
+      "/**",
+      " * $0",
+      " */"
+    ],
+    "description": "Commento generico"
+  },
+  "Dump exit": {
+    "prefix": "dump_exit",
+    "body": [
+      "ob_end_clean(); var_dump($1); exit;"
+    ],
+    "description": "var_dump pulendo il buffer"
+  },
+  "Php echo": {
+    "prefix": "echo",
+    "body": [
+      "<?php echo \\$$1 ?>"
+    ],
+    "description": "Echo variabile php"
+  },
+  "Echo <pre>": {
+    "prefix": "echopre",
+    "body": [
+      "echo '<pre>'.print_r($0,1).'</pre>';"
+    ],
+    "description": ""
+  },
+  "Exit pulendo il buffer": {
+    "prefix": "exit_clean",
+    "body": [
+      "ob_end_clean();exit($1);"
+    ],
+    "description": ""
+  },
+  "Picture": {
+    "prefix": "picture",
+    "body": [
+      "<picture>",
+      "    <source media=\"(min-width:1280px)\" srcset=\"img_pink_flowers.jpg\">",
+      "    <source media=\"(min-width:640px)\" srcset=\"img_pink_flowers.jpg\">",
+      "    <img src=\"\" srcset=\"img_pink_flowers.jpg\">",
+      "</picture>"
+    ],
+    "description": "Picture tag"
+  },
+  "@author per php doc": {
+    "prefix": "author",
+    "body": [
+      "@author Emanuele Fornasier <emanuele@atrio.it>"
+    ],
+    "description": ""
+  },
+  "Disregard": {
+    "prefix": "disregard",
+    "body": [
+      "/** @disregard P1013 */"
+    ],
+    "description": "Inserts a disregard comment"
+  },
+  "PHP Stan Ignore": {
+    "prefix": "ignore",
+    "body": [
+      "// @phpstan-ignore property.notFound"
+    ],
+    "description": "Inserts a PHP Stan ignore error"
+  },
+  "PHP Stan Ignore Line": {
+    "prefix": "ignore-line",
+    "body": [
+      "// @phpstan-ignore-next-line"
+    ],
+    "description": "Inserts a PHP Stan ignore line comment"
+  },
+  "Declare Strict Types": {
+    "prefix": "strict",
+    "body": [
+      "declare(strict_types=1);"
+    ],
+    "description": "Inserts a declare strict types"
+  },
+  "Xdebug break": {
+    "prefix": "break",
+    "body": [
+      "<?php xdebug_break(); ?>"
+    ],
+    "description": "Put a xdebug breakpoint"
   }
 }
